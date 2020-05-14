@@ -42,8 +42,8 @@ app.use(function (req, res, next) {
 
 const indexRouter = require("./routes/index");
 const authRouter = require("./routes/auth");
-
+const galleryRouter = require("./routes/gallery");
 app.use("/", indexRouter);
 app.use("/api/auth", authRouter);
-
+app.use("/", galleryRouter);
 module.exports = app;
