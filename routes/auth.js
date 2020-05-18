@@ -5,7 +5,7 @@ const User = require("../models/User");
 
 const salt = 10;
 
-router.post("/signin", (req, res, next) => {
+router.post("/api/auth/signin", (req, res, next) => {
   const { email, password } = req.body;
   User.findOne({ email }).then((userDocument) => {
     if (!userDocument) {
@@ -22,16 +22,16 @@ router.post("/signin", (req, res, next) => {
   });
 });
 
-router.post("/signup", (req, res, next) => {
-  const { email, password, firstName, lastName } = req.body;
-
+router.post("/api/auth/signup", (req, res, next) => {
+  const { email, password } = req.body;
+  console.log(req.body);
   User.findOne({ email }).then((userDocument) => {
     if (userDocument) {
       return res.status(400).json({ message: "Email already taken" });
     }
 
     const hashedPassword = bcrypt.hashSync(password, salt);
-    const newUser = { email, lastName, firstName, password: hashedPassword };
+    const newUser = { email, password: hashedPassword };
 
     User.create(newUser).then((newUserDocument) => {
       const userObj = newUserDocument.toObject();
@@ -42,7 +42,7 @@ router.post("/signup", (req, res, next) => {
   });
 });
 
-router.get("/isLoggedIn", (req, res, next) => {
+router.get("/api/auth/isLoggedIn", (req, res, next) => {
   if (req.session.currentUser) {
     const id = req.session.currentUser._id;
     User.findById(id)
@@ -59,7 +59,7 @@ router.get("/isLoggedIn", (req, res, next) => {
   }
 });
 
-router.get("/logout", (req, res, next) => {
+router.get("/api/auth/logout", (req, res, next) => {
   req.session.destroy(function (error) {
     if (error) res.status(500).json(error);
     else res.status(200).json({ message: "Succesfully disconnected." });
