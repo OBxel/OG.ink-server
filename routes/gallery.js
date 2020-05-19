@@ -1,8 +1,8 @@
 const express = require("express");
 const router = express.Router();
 
-router.get("/api/auth/galerie", (req, res, next) => {
-  res.render("/galerie");
+router.get("/api/gallery", (req, res, next) => {
+  res.render("/gallery");
 });
 
 module.exports = router;

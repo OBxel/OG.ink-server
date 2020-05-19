@@ -6,8 +6,7 @@ const artistSchema = new Schema({
   email: { type: String, require: true },
   password: { type: String, require: true },
   bio: String,
-  image: String,
-  book: {tatooImg: String, auth: String, description: String},
+  photo: String,
 });
 
 const Artist = mongoose.model("Artist", artistSchema);

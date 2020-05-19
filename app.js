@@ -45,7 +45,7 @@ const authRouter = require("./routes/auth");
 const drawsRouter = require("./routes/draws");
 
 app.use("/", indexRouter);
-app.use("/api/auth", authRouter);
+app.use("/", authRouter);
 app.use("/", drawsRouter);
 
 module.exports = app;
