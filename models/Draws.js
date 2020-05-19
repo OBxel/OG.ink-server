@@ -7,6 +7,6 @@ const drawSchema = new Schema({
   price: { type: String, required: true },
 });
 
-const Draw = mongoose.model("Draw", drawSchema);
+const Draws = mongoose.model("Draws", drawSchema);
 
-module.exports = Draw;
+module.exports = Draws;

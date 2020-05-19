@@ -24,7 +24,6 @@ router.post("/api/signin", (req, res, next) => {
 
 router.post("/api/signup", (req, res, next) => {
   const { email, password } = req.body;
-  console.log(req.body);
   User.findOne({ email }).then((userDocument) => {
     if (userDocument) {
       return res.status(400).json({ message: "Email already taken" });

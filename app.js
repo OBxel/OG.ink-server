@@ -42,10 +42,12 @@ app.use(function (req, res, next) {
 
 const indexRouter = require("./routes/index");
 const authRouter = require("./routes/auth");
+const galleryRouter = require("./routes/gallery");
 const drawsRouter = require("./routes/draws");
 
 app.use("/", indexRouter);
 app.use("/", authRouter);
+app.use("/", galleryRouter);
 app.use("/", drawsRouter);
 
 module.exports = app;
