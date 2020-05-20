@@ -44,10 +44,14 @@ const indexRouter = require("./routes/index");
 const authRouter = require("./routes/auth");
 const galleryRouter = require("./routes/gallery");
 const drawsRouter = require("./routes/draws");
+const tattooRouter = require("./routes/tattoos");
+const flashRouter = require("./routes/flashs");
 
 app.use("/", indexRouter);
 app.use("/", authRouter);
 app.use("/", galleryRouter);
 app.use("/", drawsRouter);
+app.use("/", tattooRouter);
+app.use("/", flashRouter);
 
 module.exports = app;

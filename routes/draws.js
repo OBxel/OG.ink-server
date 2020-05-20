@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const Draws = require("../models/Draws");
+const Draws = require("../models/Draw");
 const upload = require("../config/cloudinaryConfig");
 
 router.get("/api/draws", (req, res) => {
