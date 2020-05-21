@@ -30,6 +30,7 @@ router.post("/api/tattoos", upload.single("image"), (req, res) => {
   if (req.file) {
     newImg.image = req.file.secure_url;
   }
+
   Tattoos.create(newImg)
     .then((Tattoobook) => {
       res.status(201).json(Tattoobook);
