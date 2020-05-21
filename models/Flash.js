@@ -3,7 +3,7 @@ const Schema = mongoose.Schema;
 
 const flashSchema = new Schema({
   name: { type: String, required: true },
-  image: { type: String, required: true },
+  image: { type: String },
   price: { type: String, required: true },
 });
 
