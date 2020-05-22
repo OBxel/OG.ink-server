@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const mongoose = require("mongoose");
 const Tattoo = require("../models/Tattoo");
+const Draw = require("../models/Draw");
 
 const Tattoos = [
   {
@@ -56,6 +57,19 @@ const Tattoos = [
   },
 ];
 
+const Draws = [
+  {
+    name: "Draw",
+    image: "/draw/IMG_20200522_124327_011.png",
+    price: "10",
+  },
+  {
+    name: "Draw",
+    image: "/OG.ink-server/public/stylesheets/draw/IMG_20200522_124356_011.png",
+    price: "10",
+  },
+]
+
 mongoose
   .connect(process.env.MONGODB_URI, {
     useNewUrlParser: true,
@@ -66,6 +80,22 @@ mongoose
     console.log(`Connected to ${self.connection.name}`);
     Tattoo.create(Tattoos)
       .then((NewTattoo) => console.log(NewTattoo))
+      .catch((err) => console.log(err));
+  })
+  .catch((err) => {
+    console.log(err);
+  });
+
+  mongoose
+  .connect(process.env.MONGODB_URI, {
+    useNewUrlParser: true,
+    useCreateIndex: true,
+    useUnifiedTopology: true,
+  })
+  .then((self) => {
+    console.log(`Connected to ${self.connection.name}`);
+    Draw.create(Draws)
+      .then((NewDraw) => console.log(NewDraw))
       .catch((err) => console.log(err));
   })
   .catch((err) => {
