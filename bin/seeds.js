@@ -112,7 +112,6 @@ const Flashs = [
 mongoose
   .connect(process.env.MONGODB_URI, {
     useNewUrlParser: true,
-    useCreateIndex: true,
     useUnifiedTopology: true,
   })
   .then((self) => {
@@ -128,7 +127,6 @@ mongoose
   mongoose
   .connect(process.env.MONGODB_URI, {
     useNewUrlParser: true,
-    useCreateIndex: true,
     useUnifiedTopology: true,
   })
   .then((self) => {
@@ -144,7 +142,6 @@ mongoose
   mongoose
   .connect(process.env.MONGODB_URI, {
     useNewUrlParser: true,
-    useCreateIndex: true,
     useUnifiedTopology: true,
   })
   .then((self) => {
