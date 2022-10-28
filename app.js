@@ -6,8 +6,8 @@ const path = require("path");
 const cookieParser = require("cookie-parser");
 const logger = require("morgan");
 const session = require("express-session");
-const MongoStore = require("connect-mongo")(session);
-const mongoose = require("mongoose");
+const MongoStore = require("connect-mongo");
+
 const app = express();
 const cors = require("cors");
 
@@ -17,14 +17,21 @@ const cors = require("cors");
 const corsOptions = { origin: process.env.FRONTEND_URL, credentials: true };
 app.use(cors(corsOptions));
 app.use(logger("dev")); // This logs HTTP reponses in the console.
+
 app.use(express.json()); // Access data sent as json @req.body
 app.use(express.urlencoded({ extended: false }));
+
 app.use(cookieParser());
+
 app.use(express.static(path.join(__dirname, "public")));
+
 app.use(
   session({
-    store: new MongoStore({ mongooseConnection: mongoose.connection }),
+    store: MongoStore.create({ mongoUrl: process.env.MONGODB_URI }), // Persist session in database.
     secret: process.env.SESSION_SECRET,
+    cookie: {
+      maxAge: 24 * 60 * 60 * 1000,
+    },
     resave: true,
     saveUninitialized: true,
   })
@@ -54,5 +61,23 @@ app.use("/", galleryRouter);
 app.use("/", drawsRouter);
 app.use("/", tattooRouter);
 app.use("/", flashRouter);
+
+app.use((err, req, res, next) => {
+  if (process.env.NODE_ENV !== "production") {
+    console.error(err);
+  }
+  console.log("An error occured");
+  res.status(err.status || 500);
+  if (!res.headersSent) {
+    // A limited amount of information sent in production
+    if (process.env.NODE_ENV === "production") {
+      res.json(err);
+    } else {
+      res.json(
+        JSON.parse(JSON.stringify(err, Object.getOwnPropertyNames(err)))
+      );
+    }
+  }
+});
 
 module.exports = app;
