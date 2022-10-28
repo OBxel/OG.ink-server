@@ -49,7 +49,7 @@ const tattooRouter = require("./routes/tattoos");
 const flashRouter = require("./routes/flashs");
 
 app.use("/", indexRouter);
-app.use("/", authRouter);
+app.use("/api/auth", authRouter);
 app.use("/", galleryRouter);
 app.use("/", drawsRouter);
 app.use("/", tattooRouter);
