@@ -39,6 +39,7 @@ app.use(function (req, res, next) {
 /**
  * Routes
  */
+require("./models/User");
 
 const indexRouter = require("./routes/index");
 const authRouter = require("./routes/auth");
