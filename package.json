@@ -2,6 +2,10 @@
   "name": "server",
   "version": "0.0.0",
   "private": true,
+  "engines": {
+    "node": "14.18.1",
+    "npm": "9.6.2"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
