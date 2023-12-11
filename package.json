@@ -3,13 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "engines": {
-    "node": "14.x",
-    "npm": "9.6.2"
+    "node": "20.x",
+    "npm": "10.x"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "heroku-postbuild": "npm run build",
     "dev": "node --trace-deprecation server.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
