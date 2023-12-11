@@ -1,7 +1,9 @@
 [build]
-command = "npm run dev"
-publish = "public"
+command = "npm install && npm run dev"
+publish = "client/build"
 
 [build.environment]
 NODE_VERSION = "20"
-PORT = "27017"
+
+[build.processing]
+skip = true
