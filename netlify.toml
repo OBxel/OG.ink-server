@@ -4,4 +4,4 @@ publish = "public"
 
 [build.environment]
 NODE_VERSION = "20"
-PORT = 27017
+PORT = "27017"
