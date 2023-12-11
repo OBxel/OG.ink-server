@@ -3,7 +3,7 @@ command = "npm install && npm run dev"
 publish = "client/build"
 
 [build.environment]
-NODE_VERSION = "20"
+NODE_VERSION = "16"
 
 [build.processing]
 skip = true
