@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const Tattoos = require("../models/Tattoo");
 const upload = require("../config/cloudinaryConfig");
+const requireAdmin = require("../middleware/requireAdmin");
 
 router.get("/api/tattoos", (req, res) => {
   Tattoos.find()
@@ -23,7 +24,7 @@ router.get("/api/tattoos/:id", (req, res) => {
     });
 });
 
-router.post("/api/tattoos", upload.single("image"), (req, res) => {
+router.post("/api/tattoos", requireAdmin, upload.single("image"), (req, res) => {
   const { name, price } = req.body;
   const newImg = { name, price };
 
@@ -42,7 +43,7 @@ router.post("/api/tattoos", upload.single("image"), (req, res) => {
     });
 });
 
-router.patch("/api/tattoos/:id", (req, res) => {
+router.patch("/api/tattoos/:id", requireAdmin, (req, res) => {
   Tattoos.findByIdAndUpdate(req.params.id, req.body, { new: true })
     .then((Tattoobook) => {
       res.status(200).json(Tattoobook);
@@ -52,7 +53,7 @@ router.patch("/api/tattoos/:id", (req, res) => {
     });
 });
 
-router.delete("/api/tattoos/:id", (req, res) => {
+router.delete("/api/tattoos/:id", requireAdmin, (req, res) => {
   Tattoos.findByIdAndDelete(req.params.id)
     .then((Tattoobook) => {
       if (Tattoobook === null) {

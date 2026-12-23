@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const Flashs = require("../models/Flash");
 const upload = require("../config/cloudinaryConfig");
+const requireAdmin = require("../middleware/requireAdmin");
 
 router.get("/api/flashs", (req, res) => {
   Flashs.find()
@@ -23,7 +24,7 @@ router.get("/api/flashs/:id", (req, res) => {
     });
 });
 
-router.post("/api/flashs", upload.single("image"), (req, res) => {
+router.post("/api/flashs", requireAdmin, upload.single("image"), (req, res) => {
   const { name, price } = req.body;
   const newImg = { name, price };
 
@@ -39,7 +40,7 @@ router.post("/api/flashs", upload.single("image"), (req, res) => {
     });
 });
 
-router.patch("/api/flashs/:id", (req, res) => {
+router.patch("/api/flashs/:id", requireAdmin, (req, res) => {
   Flashs.findByIdAndUpdate(req.params.id, req.body, { new: true })
     .then((Flashbook) => {
       res.status(200).json(Flashbook);
@@ -49,7 +50,7 @@ router.patch("/api/flashs/:id", (req, res) => {
     });
 });
 
-router.delete("/api/flashs/:id", (req, res) => {
+router.delete("/api/flashs/:id", requireAdmin, (req, res) => {
   Flashs.findByIdAndDelete(req.params.id)
     .then((Flashbook) => {
       if (Flashbook === null) {

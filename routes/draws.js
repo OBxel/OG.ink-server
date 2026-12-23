@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const Draws = require("../models/Draw");
 const upload = require("../config/cloudinaryConfig");
+const requireAdmin = require("../middleware/requireAdmin");
 
 router.get("/api/draws", (req, res) => {
   Draws.find()
@@ -23,7 +24,7 @@ router.get("/api/draws/:id", (req, res) => {
     });
 });
 
-router.post("/api/draws", upload.single("image"), (req, res) => {
+router.post("/api/draws", requireAdmin, upload.single("image"), (req, res) => {
   const { name, price } = req.body;
   const newImg = { name, price };
 
@@ -39,7 +40,7 @@ router.post("/api/draws", upload.single("image"), (req, res) => {
     });
 });
 
-router.patch("/api/draws/:id", (req, res) => {
+router.patch("/api/draws/:id", requireAdmin, (req, res) => {
   Draws.findByIdAndUpdate(req.params.id, req.body, { new: true })
     .then((Drawbook) => {
       res.status(200).json(Drawbook);
@@ -49,7 +50,7 @@ router.patch("/api/draws/:id", (req, res) => {
     });
 });
 
-router.delete("/api/draws/:id", (req, res) => {
+router.delete("/api/draws/:id", requireAdmin, (req, res) => {
   Draws.findByIdAndDelete(req.params.id)
     .then((Drawbook) => {
       if (Drawbook === null) {

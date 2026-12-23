@@ -24,9 +24,6 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.get('/*', function (req, res) {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
-});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
@@ -74,6 +71,10 @@ app.use("/", galleryRouter);
 app.use("/", drawsRouter);
 app.use("/", tattooRouter);
 app.use("/", flashRouter);
+
+app.get('/*', function (req, res) {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 app.use((err, req, res, next) => {
   if (process.env.NODE_ENV !== "production") {
